@@ -66,43 +66,76 @@ public class seckillController {
         两个请求随后都继续下单，一个用户就买了两次。*/
 
         //一人一单 判断集合中有没有这个用户
-        if (Boolean.TRUE.equals(stringRedisTemplate.opsForSet().isMember(boughtSet(productId),String.valueOf(userId)))){
-            result.put("success",false);
-            result.put("message","您已参与过本次秒杀，不能重复下单");
-            return result;
-        }
+//        if (Boolean.TRUE.equals(stringRedisTemplate.opsForSet().isMember(boughtSet(productId),String.valueOf(userId)))){
+//            result.put("success",false);
+//            result.put("message","您已参与过本次秒杀，不能重复下单");
+//            return result;
+//        }
 
+
+
+//        try {
+//
+//            Long stock = seckillService.deductStock(stockKey(productId));
+//
+//            if (stock < 0){
+//                result.put("success",false);
+//                result.put("message","库存不足");
+//                return result;
+//            }
+//
+//            //成功则入队
+//            if (stock >= 0){
+//
+//                //把用户添加到集合里面
+//                stringRedisTemplate.opsForSet().add(boughtSet(productId),String.valueOf(userId));
+//
+//
+//                //把订单入队
+//                SeckillOrder seckillOrder = new SeckillOrder(userId,productId,System.currentTimeMillis());
+//                stringRedisTemplate.opsForList().leftPush(ORDER_QUEUE, JSON.toJSONString(seckillOrder));
+//
+//                result.put("success",true);
+//                result.put("message","抢购成功，等待订单处理");
+//                result.put("userId",userId);
+//            }
+//        }catch (Exception e){
+//            log.error("系统内部错误",e);
+//            result.put("success",false);
+//            result.put("message","系统内部错误，请稍后重试...");
+//        }
 
 
         try {
+            SeckillOrder seckillOrder = new SeckillOrder(userId,productId,System.currentTimeMillis());
+            String orderJson = JSON.toJSONString(seckillOrder);
 
-            Long stock = seckillService.deductStock(stockKey(productId));
+            Long stock = seckillService.deductStock(stockKey(productId),boughtSet(productId),ORDER_QUEUE,userId,orderJson);
 
-            if (stock < 0){
+            if (stock == null){
+                throw new IllegalStateException("未获取到脚本执行结果");
+            }
+            if (stock == -2){
+                result.put("success",false);
+                result.put("message","您已参与过本次秒杀，不能重复下单");
+                return result;
+            }
+
+            if (stock == -1){
                 result.put("success",false);
                 result.put("message","库存不足");
                 return result;
             }
 
-            //成功则入队
-            if (stock >= 0){
+            result.put("success",true);
+            result.put("message","抢购成功，等待订单处理");
+            result.put("userId",userId);
 
-                //把用户添加到集合里面
-                stringRedisTemplate.opsForSet().add(boughtSet(productId),String.valueOf(userId));
-
-
-                //把订单入队
-                SeckillOrder seckillOrder = new SeckillOrder(userId,productId,System.currentTimeMillis());
-                stringRedisTemplate.opsForList().leftPush(ORDER_QUEUE, JSON.toJSONString(seckillOrder));
-
-                result.put("success",true);
-                result.put("message","抢购成功，等待订单处理");
-                result.put("userId",userId);
-            }
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("系统内部错误",e);
             result.put("success",false);
             result.put("message","系统内部错误，请稍后重试...");
+            return result;
         }
 
         //返回结果
