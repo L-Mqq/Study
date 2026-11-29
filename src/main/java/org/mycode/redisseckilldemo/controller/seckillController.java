@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.mycode.redisseckilldemo.common.*;
 import org.mycode.redisseckilldemo.model.SeckillOrder;
+import org.mycode.redisseckilldemo.service.SeckillService;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +23,9 @@ public class seckillController {
 
     @Resource
     private StringRedisTemplate stringRedisTemplate;
-    private RedisKeyConstants redisKeyConstants;
+
+    @Resource
+    private SeckillService seckillService;
 
     //管理员接口 初始化库存
     @PostMapping("/init")
@@ -72,24 +75,14 @@ public class seckillController {
 
 
         try {
-            //扣减库存 再去判断库存够不够
-            Long stock = stringRedisTemplate.opsForValue().decrement(stockKey(productId));
 
-            //检查库存 null？<0?
-            if (stock == null){
-                result.put("success",false);
-                result.put("message","抢购失败");
-                result.put("userId",userId);
-                throw new IllegalArgumentException("无法获取库存");
+            Long stock = seckillService.deductStock(stockKey(productId));
 
-            }
             if (stock < 0){
-                stringRedisTemplate.opsForValue().increment(stockKey(productId));
                 result.put("success",false);
-                result.put("message","抢购失败");
-                result.put("userId",userId);
+                result.put("message","库存不足");
+                return result;
             }
-
 
             //成功则入队
             if (stock >= 0){
