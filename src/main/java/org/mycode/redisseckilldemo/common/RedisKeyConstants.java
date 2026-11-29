@@ -1,5 +1,7 @@
 package org.mycode.redisseckilldemo.common;
 
+import org.springframework.stereotype.Component;
+
 /**
  * Redis Key 统一管理
  *
@@ -12,6 +14,7 @@ package org.mycode.redisseckilldemo.common;
  * 把常量删掉、只留下必须传参的方法，编译器就会强制调用方交出 productId，
  * 这类不一致从此无法写出来——<b>靠类型约束而不是靠注释提醒</b>。</p>
  */
+@Component
 public final class RedisKeyConstants {
 
     /** 商品维度 Key 的公共前缀 */
