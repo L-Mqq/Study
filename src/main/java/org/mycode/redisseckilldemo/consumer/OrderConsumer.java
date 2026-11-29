@@ -2,89 +2,77 @@ package org.mycode.redisseckilldemo.consumer;
 
 import com.alibaba.fastjson2.JSON;
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.mycode.redisseckilldemo.model.SeckillOrder;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.stereotype.Component;
 
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
+@Component
 public class OrderConsumer {
 
-    private static final String ORDER_QUEUE = "seckill:orders";
-
+    public static final String ORDER_QUEUE = "seckill:orders";
     @Resource
     private StringRedisTemplate stringRedisTemplate;
 
-    //应用启动：Spring 调用 start() → 创建并启动 worker
-    //运行期间：worker 执行 consumeLoop()，不断取订单
-    //应用关闭：Spring 调用 stop() → 把 running 改为 false
-    //                               → worker 看到后退出
     private volatile boolean running = true;
-    private Thread worker;
+
+    private Thread work;
 
     @PostConstruct
     public void start(){
-        worker = new Thread(this::comsumeLoop,"order-consumer");
-        worker.setDaemon(running);
-        worker.start();
+        work = new Thread(this::consumeLoop,"order-consumer");
+        work.setDaemon(running);
+        work.start();
     }
 
-    public void comsumeLoop(){
-        log.info("取出订单...");
-        try {
-            while (running){
-                String orderJson =stringRedisTemplate.opsForList().rightPop(ORDER_QUEUE,3, TimeUnit.SECONDS);
-                if (orderJson != null){
-                    SeckillOrder seckillOrder = JSON.parseObject(orderJson,SeckillOrder.class);
-                    proccessOrder(seckillOrder);
+
+
+    public void consumeLoop(){
+        while (running) {
+            try {
+                String orderJson = stringRedisTemplate.opsForList().rightPop(ORDER_QUEUE, 3, TimeUnit.SECONDS);
+                if (orderJson != null) {
+                    SeckillOrder seckillOrder = JSON.parseObject(orderJson, SeckillOrder.class);
+                    proccessOder(seckillOrder);
                 }
+            } catch (Exception e) {
+                log.error("订单取出失败...", e);
+                sleepQuietly(1000);
             }
-        }catch (Exception e){
-            log.error("订单异常",e);
-            sleepQuietly(100);
         }
 
-        log.info("订单消费退出...");
+        log.info("订单取出结束...");
+
     }
 
 
-
-
-
-
-
-
-    public void proccessOrder(SeckillOrder seckillOrder){
-        log.info("开始处理订单..."+ seckillOrder.getUserId());
-
+    public void proccessOder(SeckillOrder seckillOrder){
+        log.info("订单处理中...");
         sleepQuietly(100);
-
-        log.info("订单处理完成" + seckillOrder.getUserId());
-
+        log.info("订单处理结束...");
     }
-
-
-
-
 
 
     private void sleepQuietly(long millis){
         try {
             Thread.sleep(millis);
-        } catch (InterruptedException e) {
+        }catch (Exception e){
             Thread.currentThread().interrupt();
         }
-
     }
 
-
-
-    public void stop(){
+    @PreDestroy
+    public void  stop(){
         running = false;
-        if (worker != null){
-            worker.interrupt();
+        if (work != null){
+            work.interrupt();
         }
     }
+
+
 }
