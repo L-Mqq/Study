@@ -12,11 +12,14 @@ public class MyQueue {
     }
 
     //入队
+    //时间复杂度 O(1)
     public void offer(int value){
         inStack.push(value);
     }
 
     //出队
+    //平均时间复杂度 O(1)
+    //因为弹出 n个能保证接下来的 n个元素不用再调用 loadmore。 O(n)/n
     public Integer poll(){
         if (outStack.isEmpty()){
             loadMore();
@@ -29,6 +32,7 @@ public class MyQueue {
     }
 
     //获取队头元素
+    //平均时间复杂度 O(1)
     public Integer peek(){
         if (outStack.isEmpty()){
             loadMore();
