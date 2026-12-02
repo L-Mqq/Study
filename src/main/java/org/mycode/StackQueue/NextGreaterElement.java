@@ -34,6 +34,5 @@ public class NextGreaterElement {
         NextGreaterElement nextGreaterElement = new NextGreaterElement();
         int[] result = nextGreaterElement.nextGreaterElement(new int[]{2,1,4,0,5,3});
         nextGreaterElement.printArr(result);
-
     }
 }
