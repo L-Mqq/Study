@@ -12,7 +12,8 @@ public class ReorderList {
         }
     }
 
-        public LinkNode reorderList(LinkNode head) {
+    //我的思路 使用栈 时间复杂度为 O(n)
+    public LinkNode reorderList(LinkNode head) {
             if (head == null || head.next == null || head.next.next == null) {
                 return head;
             }
@@ -38,6 +39,56 @@ public class ReorderList {
             stack.peek().next = null;
             return head;
         }
+
+
+    //文档思路
+    public LinkNode recorderListTest(LinkNode head){
+        if (head == null || head.next == null || head.next.next == null){
+            return head;
+        }
+
+        //找出中点
+        LinkNode slow = head;
+        LinkNode fast = head;
+        while (fast.next != null && fast.next.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        //反转链表
+        LinkNode secondHead = reverseList(slow.next);
+
+        //断开后半部分
+        slow.next = null;
+
+
+        //合并链表
+        LinkNode cur1 = head;
+        LinkNode cur2 = secondHead;
+        while (cur2 != null) {
+            LinkNode cur1Temp = cur1.next;
+            LinkNode cur2Temp = cur2.next;
+            cur1.next = cur2;
+            cur2.next = cur1Temp;
+            cur1 = cur1Temp;
+            cur2 = cur2Temp;
+        }
+        return head;
+    }
+
+    private LinkNode reverseList(LinkNode secondHalf){
+        LinkNode pre = null;
+        LinkNode p = secondHalf;
+        while (p != null){
+            LinkNode next = p.next;
+            p.next = pre;
+            pre = p;
+            p = next;
+        }
+        return pre;
+    }
+
+
     private LinkNode createList(int[] arr) {
         if (arr == null || arr.length == 0){
             return null;
@@ -66,7 +117,7 @@ public class ReorderList {
         LinkNode test1 = link.createList(
                 new int[]{1, 2, 3, 4, 5}
         );
-        link.reorderList(test1);
+        link.recorderListTest(test1);
         link.printList(test1);
         System.out.println("");
 
@@ -74,7 +125,7 @@ public class ReorderList {
         LinkNode test2 = link.createList(
                 new int[]{1, 2, 3, 4, 5, 6}
         );
-        link.reorderList(test2);
+        link.recorderListTest(test2);
         link.printList(test2);
         System.out.println("");
 
@@ -82,7 +133,7 @@ public class ReorderList {
         LinkNode test3 = link.createList(
                 new int[]{1, 2, 3}
         );
-        link.reorderList(test3);
+        link.recorderListTest(test3);
         link.printList(test3);
         System.out.println("");
 
@@ -90,13 +141,13 @@ public class ReorderList {
         LinkNode test4 = link.createList(
                 new int[]{1, 2}
         );
-        link.reorderList(test4);
+        link.recorderListTest(test4);
         link.printList(test4);
         System.out.println("");
 
         // 测试5：空链表
         LinkNode test5 = null;
-        link.reorderList(test5);
+        link.recorderListTest(test5);
         link.printList(test5);
         System.out.println("");
     }
