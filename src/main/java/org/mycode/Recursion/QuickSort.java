@@ -4,11 +4,13 @@ import java.util.Arrays;
 
 public class QuickSort {
     //核心函数： 快速排序的函数 + 分区的函数
-    public void quickSort(int[] array){
-        if (array == null || array.length == 0){
+
+    //函数主要入口，用户进行调用的入口
+    public void quickSort(int[] array) {
+        if (array == null || array.length == 0) {
             return;
         }
-        quickSort(array,0,array.length - 1);
+        quickSort(array, 0, array.length - 1);
     }
 
     private void quickSort(int[] array ,int left,int right){
@@ -41,7 +43,6 @@ public class QuickSort {
                j--;
            }
        }
-
 
         //3.交换pivot
         swap(array,i,right);
