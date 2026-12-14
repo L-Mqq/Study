@@ -147,6 +147,63 @@ public class MinString {
        return true;
     }
 
+
+    public String myMInString(String s,String t){
+        if (s == null || s.length() == 0 || t == null || t.length() == 0 || t.length() > s.length()){
+            return "";
+        }
+
+        //要求的数量
+        Map<Character,Integer> need = new HashMap<>();
+        for(int i = 0;i < t.length();i++){
+            char c = t.charAt(i);
+            if (need.containsKey(c)){
+                need.put(c,need.get(c) + 1);
+            }else {
+                need.put(c,1);
+            }
+        }
+
+        int left = 0;
+        int curLeft = 0;
+        int count = 0;
+        int minLength = Integer.MAX_VALUE;
+        Map<Character,Integer> window = new HashMap<>();
+        for (int right = 0;right < s.length();right++){
+            char c = s.charAt(right);
+            if (need.containsKey(c) ){
+               window.put(c, window.getOrDefault(c,0) + 1);
+               if (window.get(c) <= need.get(c)){
+                   count++;
+               }
+            }
+
+            //窗口满足条件时 就要开始左移；
+            while (count == t.length()){
+                if (right - curLeft < minLength){
+                    left = curLeft;
+                    minLength = right - curLeft + 1;
+                }
+
+
+                char leftElem = s.charAt(curLeft);
+                if (need.containsKey(leftElem)){
+                    window.put(leftElem, window.get(leftElem) - 1);
+                    if (window.get(leftElem) < need.get(leftElem)){
+                        count--;
+                    }
+                }
+                curLeft++;
+            }
+
+        }
+        //遍历完之后没有找到
+        if (minLength == Integer.MIN_VALUE){
+            return "";
+        }
+        return s.substring(left,left + minLength);
+    }
+
     public static void main(String[] args) {
         System.out.println("hello");
         MinString solution = new MinString();
@@ -155,7 +212,7 @@ public class MinString {
         String s1 = "ADOBECODEBANC";
         String t1 = "ABC";
 
-        System.out.println("测试1：" + solution.minStringTest(s1, t1));
+        System.out.println("测试1：" + solution.myMInString(s1, t1));
         // 预期：BANC
 
 
@@ -163,7 +220,7 @@ public class MinString {
         String s2 = "a";
         String t2 = "a";
 
-        System.out.println("测试2：" + solution.minStringTest(s2, t2));
+        System.out.println("测试2：" + solution.myMInString(s2, t2));
         // 预期：a
 
 
@@ -171,7 +228,7 @@ public class MinString {
         String s3 = "a";
         String t3 = "aa";
 
-        System.out.println("测试3：" + solution.minStringTest(s3, t3));
+        System.out.println("测试3：" + solution.myMInString(s3, t3));
         // 预期：空字符串
 
 
@@ -179,7 +236,7 @@ public class MinString {
         String s4 = "FFFGADOABBCODEBANC";
         String t4 = "AABC";
 
-        System.out.println("测试4：" + solution.minStringTest(s4, t4));
+        System.out.println("测试4：" + solution.myMInString(s4, t4));
         // 预期：ADOABBC
 
 
@@ -187,7 +244,7 @@ public class MinString {
         String s5 = "AB";
         String t5 = "ABC";
 
-        System.out.println("测试5：" + solution.minStringTest(s5, t5));
+        System.out.println("测试5：" + solution.myMInString(s5, t5));
         // 预期：空字符串
     }
 }
