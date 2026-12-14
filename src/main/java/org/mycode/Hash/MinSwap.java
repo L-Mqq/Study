@@ -91,48 +91,87 @@ public class MinSwap {
         return minSwap;
     }
 
+    //最小交换次数
+    public int myMinSwap(int[] array){
+        if (array == null || array.length == 0){
+            return -1;
+        }
+
+        int onesNum = 0;
+        for (int i = 0;i < array.length;i++){
+            if (array[i] == 1){
+                onesNum++;
+            }
+        }
+
+        if (onesNum == 0 || onesNum == 1){
+            return 0;
+        }
+
+//        10101010
+        int left = 0;
+        int zerosInWindow = 0;
+        int min = Integer.MAX_VALUE;
+        for (int right = 0; right < array.length;right++){
+            if (array[right] == 0){
+                zerosInWindow++;
+            }
+
+            if (right - left + 1 == onesNum){
+                min = Math.min(min,zerosInWindow);
+
+                if (array[left] == 0){
+                    zerosInWindow--;
+                }
+                left++;
+            }
+        }
+
+        return min;
+    }
+
     public static void main(String[] args) {
         System.out.println("min swap");
         MinSwap solution = new MinSwap();
 
         // 测试1：题目示例
         int[] arr1 = {1, 1, 0, 1, 1, 0, 0, 1};
-        System.out.println(solution.minSwapsTest(arr1)); // 1
+        System.out.println(solution.myMinSwap(arr1)); // 1
 
         // 测试2：所有1已经连续
         int[] arr2 = {1, 1, 1, 0, 0};
-        System.out.println(solution.minSwapsTest(arr2)); // 0
+        System.out.println(solution.myMinSwap(arr2)); // 0
 
         // 测试3：1分散排列
         int[] arr3 = {1, 0, 1, 0, 1};
-        System.out.println(solution.minSwapsTest(arr3)); // 1
+        System.out.println(solution.myMinSwap(arr3)); // 1
 
         // 测试4：全部是1
         int[] arr4 = {1, 1, 1, 1};
-        System.out.println(solution.minSwapsTest(arr4)); // 0
+        System.out.println(solution.myMinSwap(arr4)); // 0
 
         // 测试5：全部是0
         int[] arr5 = {0, 0, 0, 0};
-        System.out.println(solution.minSwapsTest(arr5)); // 0
+        System.out.println(solution.myMinSwap(arr5)); // 0
 
         // 测试6：只有一个1
         int[] arr6 = {0, 0, 1, 0, 0};
-        System.out.println(solution.minSwapsTest(arr6)); // 0
+        System.out.println(solution.myMinSwap(arr6)); // 0
 
         // 测试7：只有一个0
         int[] arr7 = {1, 1, 0, 1, 1};
-        System.out.println(solution.minSwapsTest(arr7)); // 1
+        System.out.println(solution.myMinSwap(arr7)); // 1
 
         // 测试8：1集中在末尾
         int[] arr8 = {0, 0, 0, 1, 1, 1};
-        System.out.println(solution.minSwapsTest(arr8)); // 0
+        System.out.println(solution.myMinSwap(arr8)); // 0
 
         // 测试9：交替排列
         int[] arr9 = {1, 0, 1, 0, 1, 0, 1};
-        System.out.println(solution.minSwapsTest(arr9)); // 2
+        System.out.println(solution.myMinSwap(arr9)); // 2
 
         // 测试10：较长数组
         int[] arr10 = {0, 1, 0, 0, 1, 1, 0, 1, 0, 1};
-        System.out.println(solution.minSwapsTest(arr10)); // 2
+        System.out.println(solution.myMinSwap(arr10)); // 2
     }
 }
