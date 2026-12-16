@@ -108,7 +108,7 @@ public class MinSwap {
             return 0;
         }
 
-//        10101010
+//        20261214
         int left = 0;
         int zerosInWindow = 0;
         int min = Integer.MAX_VALUE;

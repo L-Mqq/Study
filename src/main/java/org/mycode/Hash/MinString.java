@@ -147,7 +147,9 @@ public class MinString {
        return true;
     }
 
-
+    //20261214
+    //count++加入有效字符时才执行
+    //长度的初始化 注意最大 or最小
     public String myMInString(String s,String t){
         if (s == null || s.length() == 0 || t == null || t.length() == 0 || t.length() > s.length()){
             return "";
