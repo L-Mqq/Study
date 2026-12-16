@@ -2,6 +2,8 @@ package org.mycode.DFS;
 
 public class NumIslands {
 
+    //时间复杂度 O(mn)
+    //空间复杂度 O(mn)
     public int numIslands(char[][] grid){
         if (grid == null || grid.length == 0){
             return 0;
