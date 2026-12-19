@@ -27,7 +27,7 @@ public class ReplaceSurroundO {
             }
         }
 
-        //对被标记的0进行修改
+        //对没有被标记的 0进行修改
         for (int i =0;i < m;i++){
             for (int j = 0;j < n;j++){
                 if (grid[i][j] == 'O' && !isVisited[i][j]){
@@ -38,6 +38,7 @@ public class ReplaceSurroundO {
 
         return grid;
     }
+
     private final static int[][] direction = {{0,1},{0,-1},{1,0},{-1,0}};
 
     private void dfs(int i,int j,int m,int n,char[][] grid,boolean[][] isVisited){
