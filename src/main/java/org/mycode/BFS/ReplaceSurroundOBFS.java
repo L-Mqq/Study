@@ -54,11 +54,7 @@ public class ReplaceSurroundOBFS {
             }
         }
 
-
-
-
         return grid;
-
     }
 
     public static void main(String[] args) {
