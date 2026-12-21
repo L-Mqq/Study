@@ -27,10 +27,13 @@ public class SubsetsWithDuplicates {
         }
 
 
-        //不选 这里的最后一个参数 就是前一个有没有选的意思
+        //不选
+        // 这里的最后一个参数 就是前一个有没有选的意思
         findSubsetsWithDup(nums,result,index + 1,cur,false);
 
-        //可以不选 比如 1223 第二个2的时候可以直接选择不选的 如果要选的话就要先进行判断
+        //可以不选
+        // 比如 1223 第二个2的时候可以直接选择不选的 如果要选的话就要先进行判断
+        //只对选进行限制
         if (!preSelected && index > 0 && nums[index - 1] == nums[index]){
             return;
         }
