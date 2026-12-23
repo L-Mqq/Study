@@ -1,21 +1,9 @@
 package org.mycode.BinaryTree;
 
-import javax.swing.tree.TreeNode;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Stack;
 
 public class PreOrder {
 
-    static class TreeNode {
-        int data;
-        TreeNode left;
-        TreeNode right;
-
-        public TreeNode(int data) {
-            this.data = data;
-        }
-    }
 
     public void preOrderTraversal(TreeNode root) {
         if (root == null) {

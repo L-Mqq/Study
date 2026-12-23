@@ -3,15 +3,7 @@ package org.mycode.BinaryTree;
 import java.util.Stack;
 
 public class Inorder {
-    static class TreeNode {
-        int data;
-        TreeNode left;
-        TreeNode right;
 
-        public TreeNode(int data) {
-            this.data = data;
-        }
-    }
 
     public void inorderTraversal(TreeNode root){
         if (root == null){
