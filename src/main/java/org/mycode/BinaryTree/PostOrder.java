@@ -27,6 +27,7 @@ public class PostOrder {
 
     //时间复杂度 O(n)
     //空间复杂度 O(n)
+    //根 右 左 再倒过来
     public void postOrderWithStack(TreeNode root){
         List<Integer> result = new ArrayList<>();
 
@@ -55,6 +56,51 @@ public class PostOrder {
             System.out.print(result.get(i));
         }
     }
+
+
+    //时间复杂度 O(n)
+    //空间复杂度 O(n)
+    public void postOrderTest(TreeNode root){
+
+        List<Integer> result = new ArrayList<>();
+
+        if (root == null){
+            return;
+        }
+
+        TreeNode cur = root;
+        TreeNode prev = null;
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+
+        while (!stack.isEmpty()){
+
+            cur = stack.peek();
+
+            if ((cur.left == null && cur.right == null) ||
+                    (prev != null && prev == cur.left) ||
+                    (prev != null && prev == cur.right)){
+                result.add(cur.data);
+                stack.pop();
+                prev = cur;
+            }else {
+                if (cur.right != null){
+                    stack.push(cur.right);
+                }
+
+                if (cur.left != null){
+                    stack.push(cur.left);
+                }
+            }
+        }
+
+        for (int i = 0;i < result.size();i++){
+            System.out.print(result.get(i));
+        }
+    }
+
+
+
 
     public static void main(String[] args) {
         System.out.println("post order");
@@ -85,18 +131,18 @@ public class PostOrder {
         TreeNode root5 = null;
 
         System.out.println("测试1：");
-        solution.postOrderWithStack(root1);
+        solution.postOrderTest(root1);
 
         System.out.println("\n测试2：");
-        solution.postOrderWithStack(root2);
+        solution.postOrderTest(root2);
 
         System.out.println("\n测试3：");
-        solution.postOrderWithStack(root3);
+        solution.postOrderTest(root3);
 
         System.out.println("\n测试4：");
-        solution.postOrderWithStack(root4);
+        solution.postOrderTest(root4);
 
         System.out.println("\n测试5：");
-        solution.postOrderWithStack(root5);
+        solution.postOrderTest(root5);
     }
 }
