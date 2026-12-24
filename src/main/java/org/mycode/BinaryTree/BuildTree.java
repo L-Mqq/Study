@@ -5,6 +5,8 @@ import java.util.Map;
 
 public class BuildTree {
 
+    //时间复杂度 O(n)
+    //空间复杂度 O(n)
     public TreeNode buildTree(int[] preorder,int[] inorder) {
         if (preorder == null || inorder == null || preorder.length != inorder.length) {
             return null;
@@ -19,6 +21,10 @@ public class BuildTree {
         return root;
     }
 
+    /*  - 先序确定根节点。
+        - 中序划分左右子树。
+        - 利用左子树的节点数量划分先序区间。
+        - 递归返回构建好的子树根节点。*/
     private TreeNode buildTreeHelper(int[] preorder,int[] inorder,int preStart,int preEnd,int inStart,int inEnd,Map<Integer,Integer> map){
         if (preStart > preEnd || inStart > inEnd){
             return null;
@@ -32,9 +38,6 @@ public class BuildTree {
 
         return root;
     }
-
-
-
 
 
     public static void main(String[] args) {
