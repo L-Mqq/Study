@@ -39,6 +39,36 @@ public class BuildTree {
         return root;
     }
 
+    public TreeNode myBuildTree(int[] preorder,int[] inorder){
+        if (preorder == null || inorder == null || preorder.length != inorder.length){
+            return null;
+        }
+
+        Map<Integer,Integer> map = new HashMap<>();
+
+        for (int i = 0; i < inorder.length;i++){
+            map.put(inorder[i],i);
+        }
+
+        return myBuildTreeHelper(preorder,inorder,0,preorder.length - 1,0,inorder.length - 1,map);
+    }
+
+
+    private TreeNode myBuildTreeHelper(int[] preorder,int[] inorder,int preStart,int preEnd,int inStart,int inEnd,Map<Integer,Integer> map){
+        if (preStart > preEnd || inStart > inEnd){
+            return null;
+        }
+
+        //找到每一层的根节点
+        TreeNode root = new TreeNode(preorder[preStart]);
+        int i = map.get(preorder[preStart]);
+        //划分区间
+        //对于每一层都是递归进行构建 主要是判断区间范围
+        root.left = myBuildTreeHelper(preorder,inorder,preStart + 1,i - inStart + preStart,inStart,i - 1,map);
+        root.right = myBuildTreeHelper(preorder,inorder,i - inStart + preStart + 1,preEnd,i + 1,inEnd,map);
+
+        return root;
+    }
 
     public static void main(String[] args) {
         System.out.println("build Tree");
@@ -71,21 +101,21 @@ public class BuildTree {
         int[] in6 = {};
 
         System.out.println("测试1：");
-        levelOrder.levelOrder(solution.buildTree(pre1, in1));
+        levelOrder.levelOrder(solution.myBuildTree(pre1, in1));
 
         System.out.println("\n测试2：");
-        levelOrder.levelOrder(solution.buildTree(pre2, in2));
+        levelOrder.levelOrder(solution.myBuildTree(pre2, in2));
 
         System.out.println("\n测试3：");
-        levelOrder.levelOrder(solution.buildTree(pre3, in3));
+        levelOrder.levelOrder(solution.myBuildTree(pre3, in3));
 
         System.out.println("\n测试4：");
-        levelOrder.levelOrder(solution.buildTree(pre4, in4));
+        levelOrder.levelOrder(solution.myBuildTree(pre4, in4));
 
         System.out.println("\n测试5：");
-        levelOrder.levelOrder(solution.buildTree(pre5, in5));
+        levelOrder.levelOrder(solution.myBuildTree(pre5, in5));
 
         System.out.println("\n测试6：");
-        levelOrder.levelOrder(solution.buildTree(pre6, in6));
+        levelOrder.levelOrder(solution.myBuildTree(pre6, in6));
     }
 }
