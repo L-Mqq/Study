@@ -28,6 +28,54 @@ public class MaxSumTest {
         return right > left ? root.data + right : root.data + left;
 
     }
+
+
+    public int myMaxLength(TreeNode root){
+        if (root == null){
+            return 0;
+        }
+
+        int[] result = {Integer.MIN_VALUE};
+
+        findMaxLength(root,result);
+
+        return result[0];
+    }
+
+    private int findMaxLength(TreeNode root,int[] result){
+        if (root == null){
+            return 0;
+        }
+
+        //任意节点的最长路径
+        //左右都为空 返回 本身
+        //其中一个为空 本身 + max(0，非空路径)
+        //两个都不为空 返回大的一侧 + 本身
+        //更新最长路径 本身 + max(0,right) + max(0.left) 在哪种情况下都可以更新 因为是任意节点
+
+        int left = Math.max(findMaxLength(root.left,result),0);
+        int right = Math.max(findMaxLength(root.right,result),0);
+
+//        if (root.left == null && root.right == null) {
+//            result[0] = Math.max(result[0], root.data);
+//            return root.data;
+//        } else if (root.left == null || root.right == null) {
+//            int num = root.left == null ? right : left;
+//            result[0] = Math.max(result[0],root.data + num);
+//            return root.data + num;
+//        }else {
+//            result[0] = Math.max(result[0],root.data + left + right);
+//            return root.data + Math.max(left,right);
+//        }
+
+        result[0] = Math.max(result[0], root.data + left + right);
+
+        return root.data + Math.max(left ,right);
+    }
+
+
+
+
     public static void main(String[] args) {
         System.out.println("max sum");
 
@@ -76,12 +124,12 @@ public class MaxSumTest {
         root7.left = new TreeNode(4);
         root7.left.left = new TreeNode(5);
 
-        System.out.println("测试1：" + solution.maxSumTest(root1));
-        System.out.println("测试2：" + solution.maxSumTest(root2));
-        System.out.println("测试3：" + solution.maxSumTest(root3));
-        System.out.println("测试4：" + solution.maxSumTest(root4));
-        System.out.println("测试5：" + solution.maxSumTest(root5));
-        System.out.println("测试6：" + solution.maxSumTest(root6));
-        System.out.println("测试7：" + solution.maxSumTest(root7));
+        System.out.println("测试1：" + solution.myMaxLength(root1));
+        System.out.println("测试2：" + solution.myMaxLength(root2));
+        System.out.println("测试3：" + solution.myMaxLength(root3));
+        System.out.println("测试4：" + solution.myMaxLength(root4));
+        System.out.println("测试5：" + solution.myMaxLength(root5));
+        System.out.println("测试6：" + solution.myMaxLength(root6));
+        System.out.println("测试7：" + solution.myMaxLength(root7));
     }
 }
