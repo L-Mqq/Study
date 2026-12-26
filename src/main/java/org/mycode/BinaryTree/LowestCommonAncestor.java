@@ -1,6 +1,7 @@
 package org.mycode.BinaryTree;
 
 import javax.sound.midi.MidiFileFormat;
+import javax.swing.table.TableRowSorter;
 
 public class LowestCommonAncestor {
 
@@ -33,6 +34,38 @@ public class LowestCommonAncestor {
         }
     }
 
+    public TreeNode myLowestCommonAncestor(TreeNode root,TreeNode p,TreeNode q){
+        if (root == null || p == null || q == null){
+            return null;
+        }
+
+        return findMyLowestCommonAncestor(root,p,q);
+    }
+
+    private TreeNode findMyLowestCommonAncestor(TreeNode root,TreeNode p,TreeNode q){
+         if (root == null ||root == p || root == q){
+             return root;
+         }
+
+         //本身为p或q 返回本身
+        //左右递归后为空 返回null
+        //其中一个递归后为空 返回另一个
+        //两个递归后都不为空 返回root
+
+        TreeNode left = findLowestCommonAncestor(root.left,p,q);
+         TreeNode right = findLowestCommonAncestor(root.right,p,q);
+
+         if (left == null && right == null){
+             return null;
+         } else if (left == null || right == null) {
+             return left == null ? right : left;
+         }else {
+             return root;
+         }
+    }
+
+
+
     public static void main(String[] args) {
         System.out.println("hel");
 
@@ -51,32 +84,32 @@ public class LowestCommonAncestor {
 
         // 测试1：分别位于左右子树
         System.out.println("测试1：" +
-                solution.lowestCommonAncestor(
+                solution.myLowestCommonAncestor(
                         root, root.left, root.right).data);
 
         // 测试2：一个节点是另一个节点的祖先
         System.out.println("测试2：" +
-                solution.lowestCommonAncestor(
+                solution.myLowestCommonAncestor(
                         root, root.left, root.left.right.right).data);
 
         // 测试3：两个节点拥有相同的父节点
         System.out.println("测试3：" +
-                solution.lowestCommonAncestor(
+                solution.myLowestCommonAncestor(
                         root, root.left.right.left, root.left.right.right).data);
 
         // 测试4：两个节点位于同一侧子树
         System.out.println("测试4：" +
-                solution.lowestCommonAncestor(
+                solution.myLowestCommonAncestor(
                         root, root.left.left, root.left.right.right).data);
 
         // 测试5：两个节点位于右子树
         System.out.println("测试5：" +
-                solution.lowestCommonAncestor(
+                solution.myLowestCommonAncestor(
                         root, root.right.left, root.right.right).data);
 
         // 测试6：其中一个节点是根节点
         System.out.println("测试6：" +
-                solution.lowestCommonAncestor(
+                solution.myLowestCommonAncestor(
                         root, root, root.left.left).data);
     }
 }
