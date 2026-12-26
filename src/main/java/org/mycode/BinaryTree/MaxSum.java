@@ -37,6 +37,42 @@ public class MaxSum {
         return root.left == null ? root.data + right : root.data + left;
     }
 
+
+    public int myMaxSum(TreeNode root){
+        if (root == null) {
+            return 0;
+        }
+
+        int[] result = {Integer.MIN_VALUE};
+
+        //执行方法 忽略返回值
+        findMaxSum(root,result);
+
+        return result[0];
+    }
+
+    private int findMyMaxSum(TreeNode root,int[] result){
+        if (root == null ){
+            return 0;
+        }
+
+        int left = findMyMaxSum(root.left,result);
+        int right = findMyMaxSum(root.right,result);
+
+        //对于每一层 左右都为空 返回root
+        // 其中一个为空 返回其中一个
+        // 两个都不为空 比较出最大路径 返回和大的那一边的子树 更新全局最长路径
+        if (root.left == null && root.right == null){
+            return root.data;
+        } else if (root.left == null || root.right == null) {
+            return root.left == null ? root.data + right : root.data + left;
+        }else {
+            result[0] = Math.max(result[0],left + right + root.data);
+            return root.data + Math.max(left,right);
+        }
+
+    }
+
     public static void main(String[] args) {
         System.out.println("max sum");
 
@@ -77,10 +113,10 @@ public class MaxSum {
         root5.right = new TreeNode(3);
         root5.left.left = new TreeNode(-5);
 
-        System.out.println("测试1：" + solution.maxSum(root1));
-        System.out.println("测试2：" + solution.maxSum(root2));
-        System.out.println("测试3：" + solution.maxSum(root3));
-        System.out.println("测试4：" + solution.maxSum(root4));
-        System.out.println("测试5：" + solution.maxSum(root5));
+        System.out.println("测试1：" + solution.myMaxSum(root1));
+        System.out.println("测试2：" + solution.myMaxSum(root2));
+        System.out.println("测试3：" + solution.myMaxSum(root3));
+        System.out.println("测试4：" + solution.myMaxSum(root4));
+        System.out.println("测试5：" + solution.myMaxSum(root5));
     }
 }
