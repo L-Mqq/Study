@@ -1,5 +1,7 @@
 package org.mycode.BST;
 
+import org.mycode.BinaryTree.TreeNode;
+
 public class ValidBST {
 
     //判断是不是二叉搜索树
@@ -22,11 +24,11 @@ public class ValidBST {
         //向右递归 更新下界
         //左右都要合法
 
-        if(root.val <= min || root.val >= max){
+        if(root.data <= min || root.data >= max){
             return false;
         }
 
-        return isValidBST(root.left,min,root.val) && isValidBST(root.right,root.val,max);
+        return isValidBST(root.left,min,root.data) && isValidBST(root.right,root.data,max);
 
 
     }

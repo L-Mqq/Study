@@ -1,16 +1,18 @@
 package org.mycode.BST;
 
+import org.mycode.BinaryTree.TreeNode;
+
 public class SearchBST {
-    public boolean search(TreeNode root,int target){
+    public boolean search(TreeNode root, int target){
         //递归出口
         //判断目标在左边还是右边
         if( root == null){
             return false;
         }
 
-        if(target < root.val){
+        if(target < root.data){
             return search(root.left,target);
-        }else if(target > root.val){
+        }else if(target > root.data){
             return search(root.right,target);
         }else{
             return true;
