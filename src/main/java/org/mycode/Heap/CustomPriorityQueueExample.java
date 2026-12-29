@@ -28,5 +28,7 @@ public class CustomPriorityQueueExample {
         while (!priorityQueue.isEmpty()){
             System.out.print(priorityQueue.poll() + " ");
         }
+
+
     }
 }
